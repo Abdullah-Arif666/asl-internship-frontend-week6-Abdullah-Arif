@@ -1,0 +1,151 @@
+/* ==========================================
+   RESET & BASE STYLES
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+  --bg-color: #f8fafc;
+  --text-color: #1e293b;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --primary-btn: #2563eb;
+  --primary-btn-hover: #1d4ed8;
+  --sec-btn: #e2e8f0;
+  --sec-btn-text: #1e293b;
+  --user-card-bg: #f1f5f9;
+}
+
+/* Dark Mode Theme Variables */
+body.dark-mode {
+  --bg-color: #0f172a;
+  --text-color: #f8fafc;
+  --card-bg: #1e293b;
+  --border-color: #334155;
+  --sec-btn: #334155;
+  --sec-btn-text: #f8fafc;
+  --user-card-bg: #334155;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   CROSS-BROWSER COMPATIBLE NAVBAR
+   ========================================== */
+.navbar {
+  background: var(--card-bg);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+}
+
+.nav-links a:focus,
+.btn:focus {
+  outline: 2px solid var(--primary-btn);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   CONTAINER & UI ELEMENTS
+   ========================================== */
+.container {
+  max-width: 650px;
+  width: 90%;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.input-field {
+  padding: 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+.btn {
+  background: var(--primary-btn);
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--primary-btn-hover);
+}
+
+.btn-sec {
+  background: var(--sec-btn);
+  color: var(--sec-btn-text);
+}
+
+.user-card {
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+  background: var(--user-card-bg);
+}
+
+/* ==========================================
+   PRINT STYLESHEET (Bonus Feature)
+   ========================================== */
+@media print {
+  .navbar,
+  .btn,
+  button {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .container {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
